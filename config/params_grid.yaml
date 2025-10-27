@@ -1,0 +1,17 @@
+# Parameter grid for optimization
+# Each parameter can have a list of values to test
+
+indicators:
+  ema_fast: [10, 20, 30]
+  ema_slow: [40, 60, 80]
+  rsi_period: [14]
+
+risk:
+  sl_atr_mult: [1.0, 1.5, 2.0]
+
+tp_dynamic:
+  trigger_progress: [0.6, 0.75, 0.9]
+  step_fraction: [0.05, 0.1, 0.15]
+
+# Note: All combinations will be tested
+# Example: 3 x 3 x 1 x 3 x 3 x 3 = 243 combinations

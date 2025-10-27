@@ -1,0 +1,49 @@
+symbol: "EURUSD"
+timeframe: "M5"              # M1, M5, M15, M30, H1, H4, D1
+timezone: "Europe/London"
+
+trading_window:
+  start: "08:00"
+  end: "16:00"
+
+risk:
+  rr_target: 3.0             # 3:1 risk-reward ratio
+  risk_per_trade: 0.005      # 0.5% of account per trade
+  sl_atr_mult: 1.5           # Stop-loss as ATR multiplier
+
+indicators:
+  ema_fast: 20
+  ema_slow: 50
+  rsi_period: 14
+  rsi_overbought: 70
+  rsi_oversold: 30
+  atr_period: 14
+
+tp_dynamic:
+  enable: true
+  trigger_progress: 0.75      # 75% toward initial TP target
+  step_fraction: 0.10         # Move 10% toward target per favorable advance
+
+news:
+  enable: true
+  provider: "alphavantage"
+  min_score_to_trade: 0.1     # Below this: pause new entries
+  adjust_params_score: 0.4    # Above this: tighten filters
+  lookback_minutes: 90
+  api_key_env: "ALPHAVANTAGE_API_KEY"
+
+execution:
+  mode: "backtest"            # live | paper | backtest
+  max_positions: 1            # Max concurrent positions
+  mt5:
+    # These will be overridden by .env variables
+    login: 0
+    password: ""
+    server: ""
+    path: ""
+
+backtest:
+  spread_pips: 2.0            # Simulated spread
+  commission_per_lot: 7.0     # USD per lot
+  slippage_pips: 0.5          # Simulated slippage
+  initial_balance: 10000.0    # Starting capital
